@@ -1,0 +1,54 @@
+{
+  "name": "dsh-auto-continue",
+  "version": "1.0.0",
+  "description": "DSH 插件：轮次关闭前判定「模型空转」（reasoning 与 text 二者缺一）并自动 steering 续跑。Auto-continue a turn when the model stops without producing both reasoning and visible text.",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "auto-continue",
+    "turn-stopping"
+  ],
+  "author": "yangyiman",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "marketplace": {
+      "profiles": ["desktop"],
+      "requiresBuildApproval": false,
+      "requiresRestart": true,
+      "manualSteps": false
+    },
+    "permissions": {
+      "level": "low",
+      "files": "none",
+      "network": "none",
+      "commands": "none",
+      "credentials": [],
+      "externalServices": [],
+      "notes": "只订阅 agent/turn-stopping、agent/error、agent/status 与 session 事件，命中时向当前会话 inbox 注入一条 steering 消息。Cloudflare 源站故障分支纯事件驱动、不设定时器，最多续跑 3 次。不读写文件、不联网、不起子进程。"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.1-rc.5 <0.3.0-0",
+      "node": ">=20",
+      "profiles": ["desktop"]
+    }
+  }
+}
